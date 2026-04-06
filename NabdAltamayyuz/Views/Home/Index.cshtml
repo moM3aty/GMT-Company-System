@@ -1,0 +1,149 @@
+﻿@using System.Globalization
+@{
+    ViewData["Title"] = "الرئيسية";
+    var isRtl = CultureInfo.CurrentCulture.Name.StartsWith("ar");
+}
+
+<!-- Hero Section -->
+<div class="hero-wrapper" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1920&auto=format&fit=crop');">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content text-center">
+        <!-- شارة النظام -->
+        <div class="animate-up mb-3">
+            <span class="badge bg-gold text-dark border border-white px-4 py-2 rounded-pill fs-6 shadow-lg">
+                <i class="fas fa-rocket me-2"></i> @(isRtl ? "نظام الإدارة الذكي الأول لشركتك" : "The #1 Smart Management System for Your Company")
+            </span>
+        </div>
+
+        <h1 class="display-3 fw-bolder mb-4 animate-up">
+            @(isRtl ? "أدر شركتك وموظفيك بذكاء مع" : "Manage Your Company & Employees Smartly with")
+            <br />
+            <span class="text-gradient-gold">GMTWeb</span>
+        </h1>
+        <p class="lead mb-5 text-light opacity-75 animate-up delay-100 fs-5">
+            @(isRtl ? "نظام متكامل لتتبع الحضور والانصراف، إدارة المهام، استخراج التقارير التلقائية، وإدارة اشتراكات الشركات بكل سهولة وبدون تعقيدات الإكسيل." : "An integrated system for attendance tracking, task management, automated reporting, and company subscriptions without Excel complexities.")
+        </p>
+        <div class="d-flex justify-content-center gap-3 animate-up delay-200 flex-wrap">
+            <a href="#features" class="btn btn-premium btn-lg">@(isRtl ? "اكتشف المميزات" : "Discover Features")</a>
+            <a href="https://wa.me/201xxxxxxxxx" class="btn btn-outline-premium btn-lg">@(isRtl ? "احصل على تجربة مجانية" : "Get a Free Trial")</a>
+        </div>
+    </div>
+</div>
+
+<!-- Why Us Section -->
+<section id="features" class="section-padding bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h6 class="text-gold text-uppercase fw-bold letter-spacing-2">@(isRtl ? "لماذا GMTWeb؟" : "WHY GMTWeb?")</h6>
+            <h2 class="display-5 fw-bold mb-3">@(isRtl ? "ودّع العمل اليدوي وانطلق للمستقبل" : "Say Goodbye to Manual Work")</h2>
+            <div class="mx-auto bg-gold" style="width: 80px; height: 4px; border-radius: 2px;"></div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="card-premium p-4 text-center">
+                    <div class="icon-box-lg mx-auto">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">@(isRtl ? "حضور وانصراف دقيق" : "Precise Attendance")</h4>
+                    <p class="text-secondary small mb-0">@(isRtl ? "تسجيل دقيق (Time In/Out) وحساب تلقائي لساعات العمل، التأخير، والغياب." : "Accurate Time In/Out logging with automatic calculation of work hours, delays, and absences.")</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card-premium p-4 text-center">
+                    <div class="icon-box-lg mx-auto">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">@(isRtl ? "إدارة المهام بذكاء" : "Smart Task Management")</h4>
+                    <p class="text-secondary small mb-0">@(isRtl ? "توزيع المهام، متابعة حالة التنفيذ، وقياس نسبة إنتاجية كل موظف (Productivity Tracking)." : "Assign tasks, track execution status, and measure each employee's productivity.")</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card-premium p-4 text-center">
+                    <div class="icon-box-lg mx-auto">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">@(isRtl ? "تقارير تلقائية 100%" : "100% Auto Reports")</h4>
+                    <p class="text-secondary small mb-0">@(isRtl ? "رفع تلقائي للتقارير الأسبوعية بضغطة زر مع بيانات مجهزة ومضمونة القبول بدون أخطاء." : "One-click automated weekly reports with perfectly prepared data for 100% acceptance.")</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card-premium p-4 text-center">
+                    <div class="icon-box-lg mx-auto">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">@(isRtl ? "عزل بيانات وحماية" : "Data Isolation & Security")</h4>
+                    <p class="text-secondary small mb-0">@(isRtl ? "إدارة اشتراكات متعددة للشركات مع عزل كامل لبيانات كل شركة وتخصيص الصلاحيات." : "Manage multiple company subscriptions with complete data isolation and custom permissions.")</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- System Dashboard Preview / Summary -->
+<section id="services" class="section-padding bg-light position-relative overflow-hidden">
+    <div class="position-absolute top-0 end-0 translate-middle rounded-circle bg-white opacity-50" style="width: 600px; height: 600px; z-index: 0;"></div>
+
+    <div class="container position-relative z-1">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop" class="img-fluid img-overlap w-100 shadow-lg rounded-4" alt="GMTWeb Dashboard">
+            </div>
+            <div class="col-lg-6 ps-lg-5">
+                <h6 class="text-gold fw-bold text-uppercase">@(isRtl ? "التحكم الكامل" : "Full Control")</h6>
+                <h2 class="display-5 fw-bold mb-4">@(isRtl ? "لوحة تحكم احترافية وسريعة" : "Fast & Professional Dashboard")</h2>
+
+                <ul class="list-unstyled mt-4">
+                    <li class="d-flex mb-4">
+                        <div class="flex-shrink-0">
+                            <div class="bg-dark text-gold rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i class="fas fa-users-cog"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <p class="text-secondary mb-0 fw-bold">@(isRtl ? "إدارة كاملة للموظفين (مدير، مشرف، موظف) مع تخصيص الصلاحيات." : "Complete employee management (Admin, Supervisor, Employee) with custom permissions.")</p>
+                        </div>
+                    </li>
+                    <li class="d-flex mb-4">
+                        <div class="flex-shrink-0">
+                            <div class="bg-dark text-gold rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <p class="text-secondary mb-0 fw-bold">@(isRtl ? "تنبيهات فورية للتأخير، الغياب، وتحديثات المهام والاشتراكات." : "Instant notifications for delays, absences, task updates, and subscriptions.")</p>
+                        </div>
+                    </li>
+                    <li class="d-flex mb-4">
+                        <div class="flex-shrink-0">
+                            <div class="bg-dark text-gold rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <p class="text-secondary mb-0 fw-bold">@(isRtl ? "سرعة أداء فائقة وتقارير فورية بدون الحاجة لإعادة تحميل الصفحة." : "Ultra-fast performance and real-time reports without page reloads.")</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="alert alert-light border-gold border-start border-4 bg-white shadow-sm mt-4">
+                    <p class="mb-0 text-dark fst-italic">"@(isRtl ? "النظام بيحوّل إدارة شركتك من شغل يدوي مرهق إلى نظام ذكي وسريع." : "The system transforms your company management from tedious manual work to a smart, fast system.")"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA -->
+<section class="py-5 bg-dark text-white text-center position-relative overflow-hidden" style="background: linear-gradient(rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1920&auto=format&fit=crop'); background-size: cover; background-attachment: fixed;">
+    <div class="position-absolute top-0 start-0 w-100 h-100 opacity-20"></div>
+    <div class="container position-relative z-1 py-4">
+        <h2 class="display-5 fw-bold mb-4">@(isRtl ? "جاهز لتجربة النظام مجاناً؟" : "Ready to Try the System for Free?")</h2>
+        <p class="lead text-white-50 mb-5">@(isRtl ? "نوفر لك تجربة مجانية للنظام لتكتشف بنفسك كيف سيوفر وقتك ومجهودك." : "We offer a free trial so you can discover how much time and effort it will save you.")</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="https://wa.me/201149312013" style="padding: 10px 25px;" class="btn btn-premium btn-lg rounded-pill">
+                <i class="fab fa-whatsapp me-2"></i> @(isRtl ? "اطلب نسختك التجريبية الآن" : "Request Free Trial Now")
+            </a>
+        </div>
+    </div>
+</section>

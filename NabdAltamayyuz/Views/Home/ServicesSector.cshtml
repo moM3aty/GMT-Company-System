@@ -1,0 +1,109 @@
+﻿@using System.Globalization
+@{
+    var isRtl = CultureInfo.CurrentCulture.Name.StartsWith("ar");
+    ViewData["Title"] = isRtl ? "الحضور والموظفين" : "Attendance & HR";
+}
+
+<!-- Hero Section -->
+<div class="hero-wrapper" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1920&auto=format&fit=crop'); min-height: 60vh;margin-top:100px;">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content text-center">
+        <h1 class="display-3 fw-bolder mb-3 animate-up text-white">
+            @(isRtl ? "إدارة ذكية للحضور والموظفين" : "Smart Attendance & HR Management")
+        </h1>
+        <p class="lead text-white opacity-90 fs-4 animate-up delay-100 mb-5">
+            @(isRtl ? "دقة متناهية في حساب الساعات وإدارة الموارد البشرية" : "Ultimate precision in hour calculation and HR management")
+        </p>
+        <div class="animate-up delay-200">
+            <a href="#details" class="btn btn-premium btn-lg px-5">@(isRtl ? "المميزات" : "Features")</a>
+        </div>
+    </div>
+</div>
+
+<!-- Intro Section -->
+<section id="details" class="section-padding bg-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <div class="mb-4">
+                    <i class="fas fa-user-clock fa-3x text-gold"></i>
+                </div>
+                <h3 class="fw-bold mb-4">@(isRtl ? "وداعاً للسجلات اليدوية والإكسيل" : "Goodbye to Manual Logs and Excel")</h3>
+                <p class="lead text-secondary">
+                    @(isRtl ?
+                                        "نظام GMTWeb يوفر حلاً جذرياً لمتابعة دوام الموظفين وإدارة ملفاتهم. من تسجيل أوقات الدخول والخروج بدقة، إلى الحساب التلقائي للرواتب والخصومات بناءً على ساعات العمل الفعلية." :
+                                        "GMTWeb provides a radical solution for tracking employee attendance and managing their files. From accurate time in/out logging to automatic salary and deduction calculations based on actual work hours.")
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Details -->
+<section class="section-padding bg-light position-relative">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Service 1: Attendance Tracking -->
+            <div class="col-lg-6">
+                <div class="card-premium h-100">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1000&auto=format&fit=crop" class="img-cover" alt="Attendance Tracking">
+                    <div class="p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="icon-box-lg" style="width: 50px; height: 50px; font-size: 1.2rem; margin-bottom: 0;">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h4 class="fw-bold ms-3 mb-0">@(isRtl ? "نظام الحضور والانصراف" : "Attendance Tracking System")</h4>
+                        </div>
+                        <ul class="list-unstyled mt-4">
+                            <li class="d-flex mb-3 align-items-center">
+                                <i class="fas fa-check-circle text-gold me-2"></i>
+                                <span class="text-secondary">@(isRtl ? "تسجيل الحضور والانصراف بدقة عالية (Time In / Time Out)." : "Highly accurate Time In / Time Out logging.")</span>
+                            </li>
+                            <li class="d-flex mb-3 align-items-center">
+                                <i class="fas fa-check-circle text-gold me-2"></i>
+                                <span class="text-secondary">@(isRtl ? "حساب تلقائي لساعات العمل، التأخير، وساعات الغياب." : "Automatic calculation of work hours, delays, and absences.")</span>
+                            </li>
+                            <li class="d-flex mb-3 align-items-center">
+                                <i class="fas fa-check-circle text-gold me-2"></i>
+                                <span class="text-secondary">@(isRtl ? "إمكانية التعديل وإضافة الحضور يدوياً من قِبل الإدارة عند الحاجة." : "Ability to manually adjust or add attendance by management when needed.")</span>
+                            </li>
+                            <li class="d-flex mb-3 align-items-center">
+                                <i class="fas fa-check-circle text-gold me-2"></i>
+                                <span class="text-secondary">@(isRtl ? "سجل كامل لكل موظف لعرض الحركات بالتفصيل." : "Complete record for each employee showing detailed logs.")</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 2: Employee Management -->
+            <div class="col-lg-6">
+                <div class="card-premium h-100">
+                    <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1000&auto=format&fit=crop" class="img-cover" alt="Employee Management">
+                    <div class="p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="icon-box-lg" style="width: 50px; height: 50px; font-size: 1.2rem; margin-bottom: 0;">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h4 class="fw-bold ms-3 mb-0">@(isRtl ? "إدارة الموظفين والصلاحيات" : "Employee & Roles Management")</h4>
+                        </div>
+                        <ul class="list-unstyled mt-4">
+                            <li class="d-flex mb-3 align-items-center">
+                                <i class="fas fa-check-circle text-gold me-2"></i>
+                                <span class="text-secondary">@(isRtl ? "إدارة كاملة للموظفين (إضافة – تعديل – إيقاف الحساب)." : "Full employee management (Add - Edit - Suspend account).")</span>
+                            </li>
+                            <li class="d-flex mb-3 align-items-center">
+                                <i class="fas fa-check-circle text-gold me-2"></i>
+                                <span class="text-secondary">@(isRtl ? "إنشاء حسابات مختلفة بمستويات متعددة (مدير – مشرف – موظف)." : "Create various accounts with multiple levels (Admin - Supervisor - Employee).")</span>
+                            </li>
+                            <li class="d-flex mb-3 align-items-center">
+                                <i class="fas fa-check-circle text-gold me-2"></i>
+                                <span class="text-secondary">@(isRtl ? "صلاحيات مخصصة لكل مستخدم (Full Control) لحماية البيانات." : "Custom permissions for each user (Full Control) to protect data.")</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,68 @@
+﻿@using System.Globalization
+@{
+    ViewData["Title"] = "عن النظام";
+    var isRtl = CultureInfo.CurrentCulture.Name.StartsWith("ar");
+}
+
+<!-- Hero Section -->
+<div class="hero-wrapper" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1920&auto=format&fit=crop'); min-height: 55vh;margin-top:120px;">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content text-center">
+        <h1 class="display-3 fw-bolder mb-3 animate-up text-white">
+            @(isRtl ? "من نحن - GMTWeb" : "About Us - GMTWeb")
+        </h1>
+        <p class="lead text-white opacity-90 fs-4 animate-up delay-100 mb-0">
+            @(isRtl ? "رواد الحلول التقنية لإدارة الموارد البشرية وعمليات الشركات." : "Pioneers in Technical Solutions for HR and Company Operations.")
+        </p>
+    </div>
+</div>
+
+<!-- Story Section -->
+<section class="section-padding bg-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1000&auto=format&fit=crop" class="img-fluid img-overlap w-100 shadow-lg rounded-4" alt="GMTWeb Story">
+                    <div class="position-absolute bottom-0 end-0 bg-dark p-4 rounded-4 shadow-lg m-n4 d-none d-md-block text-white border-bottom border-gold border-4">
+                        <h3 class="fw-bold mb-0 text-gold"><i class="fas fa-chart-line"></i></h3>
+                        <small class="fw-bold text-uppercase letter-spacing-1">@(isRtl ? "نمو مستمر للشركات" : "Continuous Company Growth")</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 ps-lg-5">
+                <h6 class="text-gold text-uppercase fw-bold letter-spacing-2">@(isRtl ? "قصة النظام" : "System Story")</h6>
+                <h2 class="display-5 fw-bold mb-4 text-dark">@(isRtl ? "كيف بدأ GMTWeb؟" : "How GMTWeb Started?")</h2>
+                <p class="lead text-secondary mb-4">
+                    @(isRtl ?
+                                        "لاحظنا المعاناة اليومية للشركات في إدارة الحضور والانصراف، تتبع المهام، والاعتماد المفرط على الجداول اليدوية والإكسيل الذي يكلف وقتاً وجهداً ونسبة خطأ عالية. من هنا انطلقنا." :
+                                        "We noticed the daily struggle of companies in managing attendance, tracking tasks, and heavily relying on manual spreadsheets and Excel, which costs time, effort, and has a high error rate. From there, we started.")
+                </p>
+                <p class="text-secondary">
+                    @(isRtl ?
+                                        "تم تصميم نظام GMTWeb ليكون الذراع التقني الذي يسهل كل عمليات الإدارة اليومية. وفرنا أدوات لحساب ساعات العمل، إدارة المهام ومراقبة الإنتاجية، وإصدار التقارير التلقائية المجهزة بدقة 100% للقبول في المنصات الرسمية، لنضع بين يديك نظاماً سحابياً موثوقاً." :
+                                        "The GMTWeb system was designed to be the technical arm that simplifies all daily management operations. We provided tools to calculate work hours, manage tasks, monitor productivity, and issue automated reports perfectly prepared for official platforms, putting a reliable cloud system in your hands.")
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Vision Section -->
+<section class="section-padding text-white position-relative overflow-hidden" style="background: linear-gradient(rgba(15, 23, 42, 0.92), rgba(212, 175, 55, 0.15)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920&auto=format&fit=crop'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <div class="container position-relative z-1 text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="icon-box-lg bg-transparent border border-gold text-gold mx-auto mb-4 rounded-circle scale-up-anim" style="width: 90px; height: 90px; line-height: 90px;">
+                    <i class="fas fa-lightbulb fa-2x"></i>
+                </div>
+                <h2 class="fw-bold mb-4 display-5">@(isRtl ? "رؤيتنا" : "Our Vision")</h2>
+                <h3 class="fs-4 fst-italic fw-light mb-0 text-light opacity-90" style="line-height: 1.8;">
+                    "@(isRtl ?
+                                        "أن نكون المنصة السحابية الأولى (SaaS) التي تعتمد عليها الشركات لرقمنة وتسهيل إدارة الموارد البشرية والمهام، محولين الإدارة التقليدية إلى تجربة ذكية، سريعة، وخالية من الأخطاء." :
+                                        "To be the premier cloud platform (SaaS) companies rely on to digitize and simplify HR and task management, transforming traditional management into a smart, fast, and error-free experience.")"
+                </h3>
+            </div>
+        </div>
+    </div>
+</section>
