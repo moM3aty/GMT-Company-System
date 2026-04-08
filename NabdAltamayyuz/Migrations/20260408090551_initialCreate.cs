@@ -18,12 +18,37 @@ namespace NabdAltamayyuz.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    UnifiedNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     RegistrationNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    TaxNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    EstLaborOfficeId = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    EstSequenceNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ResponsiblePerson = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NationalAddressShortCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    SubscriptionStartDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    SubscriptionEndDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    PaymentTerm = table.Column<int>(type: "int", nullable: false),
+                    NotificationDaysBeforeExpiry = table.Column<int>(type: "int", nullable: false),
+                    AllowedSubAccounts = table.Column<int>(type: "int", nullable: false),
+                    AllowedEmployees = table.Column<int>(type: "int", nullable: false),
+                    PricePerEmployee = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    TaxRate = table.Column<decimal>(type: "decimal(5,2)", nullable: false),
+                    TotalPricePerEmployee = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    AttachmentPath = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    IsSuspended = table.Column<bool>(type: "bit", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    ParentCompanyId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Companies", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Companies_Companies_ParentCompanyId",
+                        column: x => x.ParentCompanyId,
+                        principalTable: "Companies",
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -33,11 +58,15 @@ namespace NabdAltamayyuz.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     FullName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NationalId = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PasswordHash = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Role = table.Column<int>(type: "int", nullable: false),
                     JobTitle = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Status = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    IsSuspended = table.Column<bool>(type: "bit", nullable: false),
+                    AttachmentPath = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     CompanyId = table.Column<int>(type: "int", nullable: true)
                 },
@@ -60,10 +89,11 @@ namespace NabdAltamayyuz.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     EmployeeId = table.Column<int>(type: "int", nullable: false),
                     Date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    DayName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     TimeIn = table.Column<DateTime>(type: "datetime2", nullable: true),
                     TimeOut = table.Column<DateTime>(type: "datetime2", nullable: true),
                     IsManualEntry = table.Column<bool>(type: "bit", nullable: false),
-                    Notes = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Notes = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -84,11 +114,14 @@ namespace NabdAltamayyuz.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Title = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Status = table.Column<int>(type: "int", nullable: false),
+                    IsCompleted = table.Column<bool>(type: "bit", nullable: false),
+                    StatusReason = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     AssignedToId = table.Column<int>(type: "int", nullable: false),
                     CreatedById = table.Column<int>(type: "int", nullable: false),
+                    StartDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     DueDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    IsCompleted = table.Column<bool>(type: "bit", nullable: false),
-                    AttachmentPath = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    AttachmentPath = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -111,6 +144,11 @@ namespace NabdAltamayyuz.Migrations
                 name: "IX_Attendances_EmployeeId",
                 table: "Attendances",
                 column: "EmployeeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Companies_ParentCompanyId",
+                table: "Companies",
+                column: "ParentCompanyId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Users_CompanyId",

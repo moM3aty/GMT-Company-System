@@ -2,8 +2,7 @@
 @using System.Globalization
 @{
     Layout = null;
-    var isRtl = true; // يمكن تغيير هذا لاحقاً ليدعم التبديل الديناميكي
-    // للحصول على اللغة الحالية للترجمة فقط
+    var isRtl = true;
     var culture = CultureInfo.CurrentCulture.Name.StartsWith("ar") ? "ar" : "en";
     var isArabic = culture == "ar";
 }

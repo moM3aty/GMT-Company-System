@@ -12,8 +12,8 @@ using NabdAltamayyuz.Data;
 namespace NabdAltamayyuz.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260201101057_initialCreate3")]
-    partial class initialCreate3
+    [Migration("20260408090551_initialCreate")]
+    partial class initialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -142,6 +142,12 @@ namespace NabdAltamayyuz.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EstLaborOfficeId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EstSequenceNumber")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsSuspended")
